@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>「收之东隅」· 认知情感整合学习系统 | 创新训练项目</title>
+    <!-- 使用 Google Fonts 提升学术感与可读性 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9fc;
+            color: #1e1a2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 柔和、学术的配色 */
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f43f5e;
+            --accent: #0ea5e9;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --border-radius: 1.5rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* 头部导航 */
+        .navbar {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--gray-200);
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .logo span {
+            font-weight: 400;
+            font-size: 0.9rem;
+            background: none;
+            color: var(--gray-700);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 按钮 */
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--gray-200);
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* hero */
+        .hero {
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e1a2f, var(--primary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .sub {
+            font-size: 1.2rem;
+            color: var(--gray-700);
+            max-width: 700px;
+            margin: 1rem auto 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #eef2ff;
+            color: var(--primary-dark);
+            padding: 0.25rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 卡片通用 */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.8rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--gray-200);
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 25px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -0.3px;
+            border-left: 5px solid var(--primary);
+            padding-left: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .flow-step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: white;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 类型标签 */
+        .type-tag {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: var(--gray-100);
+            margin-right: 0.5rem;
+        }
+
+        /* 问卷模拟 */
+        .quiz-preview {
+            background: var(--gray-100);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 页脚 */
+        .footer {
+            margin-top: 5rem;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-content">
+        <div class="logo">收之东隅 <span>| 认知情感整合系统</span></div>
+        <div class="nav-links">
+            <a href="#logic">核心逻辑</a>
+            <a href="#types">五类画像</a>
+            <a href="#demo">问卷演示</a>
+            <a href="#intervention">干预模式</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+        <!-- Hero 部分 -->
+        <div class="hero">
+            <div class="badge">创新训练项目 · 教育学/心理学交叉</div>
+            <h1>「收之东隅」<br>基于认知-情感整合的K12学习干预</h1>
+            <p class="sub">从“整合问卷”到“学生分型”再到“差异课程”——<br>让每一个孩子的努力被看见。</p>
+            <div style="margin-top: 2rem;">
+                <button class="btn-primary" id="scrollDemoBtn"><i class="fas fa-clipboard-list"></i> 体验问卷预览</button>
+                <button class="btn-outline" id="scrollTheoryBtn" style="margin-left: 1rem;"><i class="fas fa-brain"></i> 理论支撑</button>
+            </div>
+        </div>
+
+        <!-- 痛点引入 -->
+        <div class="card" style="background: linear-gradient(105deg, #fef2f2 0%, #ffffff 100%); margin: 1rem 0 2rem 0;">
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <i class="fas fa-child" style="font-size: 2rem; color: var(--secondary);"></i>
+                <div><strong>传统补习的痛点</strong>：“好难我不会” · “考不好就塞卷子” · “不喜欢老师就不学”<br>
+                本质是外部评价压力内化为自我否定 → 焦虑升高，内部言语负向化，动机消退。</div>
+            </div>
+        </div>
+
+        <!-- 核心逻辑部分 -->
+        <div id="logic">
+            <h2 class="section-title">研究路径 · 三位一体</h2>
+            <div class="grid-3">
+                <div class="card flow-step">
+                    <div class="step-number">1</div>
+                    <h3>📋 整合问卷 · 适龄化改编</h3>
+                    <p>融合 <strong>MLAT(语言学能) + STS(内在言语) + FLCAS(外语焦虑)</strong><br>
+                    针对中学生进行口语化改编，情境化呈现，提升生态效度。</p>
+                    <div style="margin-top: 1rem; font-size:0.8rem; background:#f5f3ff; padding:0.5rem; border-radius:1rem;">
+                        <i class="fas fa-comment-dots"></i> 例：“我怕英语不及格” 替代 “我担心外语课不能顺利通过”
+                    </div>
+                </div>
+                <div class="card flow-step">
+                    <div class="step-number">2</div>
+                    <h3>🧩 学生分型 · 五类画像</h3>
+                    <p>基于测评聚类分析，识别 <strong>Ⅰ型热爱 · Ⅱ型焦虑 · Ⅲ型动机缺失 · Ⅳ型创伤 · Ⅴ型技巧依赖</strong><br>
+                    混合型按风险优先级处理：Ⅳ > Ⅱ > Ⅲ/Ⅴ > Ⅰ</p>
+                </div>
+                <div class="card flow-step">
+                    <div class="step-number">3</div>
+                    <h3>🎯 差异课程 · 干预验证</h3>
+                    <p>针对Ⅱ型(焦虑型)设计4周干预：<strong>焦虑标记+渐进暴露+复盘技术</strong><br>
+                    通过前后测 t检验 + Cohen's d 验证效果量。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 五类学习者画像 -->
+        <div id="types">
+            <h2 class="section-title">学习者分型模型</h2>
+            <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+                <div class="card"><span class="type-tag">Ⅰ型</span><strong>“语言真的很美啊”</strong><br>高动机，需挑战防止倦怠。</div>
+                <div class="card"><span class="type-tag">Ⅱ型</span><strong>“会但考不出”</strong><br>焦虑占用工作记忆，干预核心：释放焦虑。</div>
+                <div class="card"><span class="type-tag">Ⅲ型</span><strong>“反正以后不用”</strong><br>动机缺失，兴趣绑定，协作学习。</div>
+                <div class="card"><span class="type-tag">Ⅳ型</span><strong>“努力也没用，脑子不好”</strong><br>评价创伤，优先修复自我价值。</div>
+                <div class="card"><span class="type-tag">Ⅴ型</span><strong>“老师说是固定搭配”</strong><br>技巧依赖，剥离模板回归真实能力。</div>
+            </div>
+            <div class="quiz-preview" style="background: #eef2ff; text-align: center;">
+                <i class="fas fa-chart-line"></i> 混合型处理逻辑：<strong>先治伤，再降焦虑，后调动机，最后拆技巧。</strong>
+            </div>
+        </div>
+
+        <!-- 问卷演示 / 互动模块 (模拟 vibe coding 的交互感) -->
+        <div id="demo">
+            <h2 class="section-title">📱 情境化问卷 · 适龄化改编预览</h2>
+            <div class="card">
+                <p>传统量表语言抽象，我们通过认知访谈+口语化转译，将原版题目改为中学生熟悉的话语。以下为<strong>FLCAS 焦虑维度改编示例</strong>（非完整测评，仅示意交互风格）。</p>
+                <div class="quiz-preview" id="quizDemoArea">
+                    <div class="quiz-item">
+                        <p><strong>1.</strong> 英语课上被点名回答问题时，我会：</p>
+                        <label><input type="radio" name="q1" value="从不"> 很放松，没问题</label><br>
+                        <label><input type="radio" name="q1" value="很少"> 有点紧张但能说</label><br>
+                        <label><input type="radio" name="q1" value="有时"> 心里发慌，害怕说错</label><br>
+                        <label><input type="radio" name="q1" value="经常"> 特别害怕，脑子空白</label><br>
+                        <label><input type="radio" name="q1" value="总是"> 不敢抬头，希望老师别叫我</label>
+                    </div>
+                    <div class="quiz-item">
+                        <p><strong>2.</strong> 英语考试前，我经常：</p>
+                        <label><input type="radio" name="q2" value="从不"> 正常复习，不太紧张</label><br>
+                        <label><input type="radio" name="q2" value="很少"> 偶尔睡不着</label><br>
+                        <label><input type="radio" name="q2" value="有时"> 很焦虑，总担心考不好</label><br>
+                        <label><input type="radio" name="q2" value="经常"> 压力很大，影响复习效率</label><br>
+                        <label><input type="radio" name="q2" value="总是"> 害怕考试，想逃避</label>
+                    </div>
+                    <div class="quiz-item">
+                        <p><strong>3.</strong> 我觉得别人的英语都比我好：</p>
+                        <label><input type="radio" name="q3" value="从不"> 完全不同意</label><br>
+                        <label><input type="radio" name="q3" value="很少"> 不太同意</label><br>
+                        <label><input type="radio" name="q3" value="有时"> 有点同意</label><br>
+                        <label><input type="radio" name="q3" value="经常"> 比较同意</label><br>
+                        <label><input type="radio" name="q3" value="总是"> 非常同意</label>
+                    </div>
+                </div>
+                <button class="btn-primary" id="mockSubmitBtn" style="margin-top: 0.5rem;"><i class="fas fa-robot"></i> Vibe 模拟分型</button>
+                <div id="mockResult" style="margin-top: 1.5rem; padding: 1rem; background: #f0fdf4; border-radius: 1rem; display: none;">
+                    <i class="fas fa-chalkboard-user"></i> <strong>模拟分析（基于Vibe Coding交互）</strong><br>
+                    根据你当前的倾向，初步匹配：<span id="mockTypeResult">Ⅱ型（焦虑型）</span>。<br>
+                    建议干预：焦虑标记训练 + 渐进暴露脱敏，释放工作记忆资源。
+                </div>
+                <p style="font-size: 0.7rem; margin-top: 1rem; color: gray;"><i class="fas fa-microphone-alt"></i> 注：本处仅为交互示意，正式问卷包含 MLAT/STS/FLCAS 完整维度及信效度检验。</p>
+            </div>
+        </div>
+
+        <!-- 干预模式简介 -->
+        <div id="intervention">
+            <h2 class="section-title">🔬 差异化干预方案（Ⅱ型焦虑型为例）</h2>
+            <div class="grid-3">
+                <div class="card"><i class="fas fa-tag" style="color:var(--primary)"></i> <strong>威胁重新标记</strong><br>将焦虑重新解释为“兴奋”，改变认知评价。</div>
+                <div class="card"><i class="fas fa-chart-simple"></i> <strong>渐进暴露</strong><br>模拟考试脱敏，从低压环境到真实考场。</div>
+                <div class="card"><i class="fas fa-comment"></i> <strong>复盘技术</strong><br>考后不问“错了多少”，问“卡住时你脑子里在想什么”。</div>
+            </div>
+            <div class="quiz-preview" style="background: #fefce8;">
+                <i class="fas fa-flask"></i> <strong>实验设计</strong>：非随机对照实验（实验组n=15~20，对照组n=15~20），4周干预，前后测FLCAS焦虑分、STS自我批判分、单元成绩。<br>
+                统计方法：配对/独立t检验 + Cohen‘s d效果量。
+            </div>
+        </div>
+
+        <!-- 理论支撑 + 角马工作坊 -->
+        <div id="theory">
+            <h2 class="section-title">📚 理论支撑</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+                <div class="card" style="flex:1;"><strong>情感过滤假说 (Krashen)</strong><br>焦虑越低，可理解输入吸收越多。</div>
+                <div class="card" style="flex:1;"><strong>内部言语理论 (Vygotsky)</strong><br>自我对话塑造认知与行为。</div>
+                <div class="card" style="flex:1;"><strong>工作记忆模型 (Baddeley)</strong><br>焦虑占用有限认知资源。</div>
+                <div class="card" style="flex:1;"><strong>角马工作坊 (唐信峰,2024)</strong><br>轻量化心理教育效应量d=1.45，验证可行性。</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>「收之东隅」—— 教育是从0到1的过程，而不是从1到100。<br>
+        创新训练项目 · 量表适龄化改编 · 五类分型 · 差异课程验证</p>
+        <p style="margin-top: 0.5rem;"><i class="fas fa-code"></i> 采用 Vibe Coding 理念构建 | 展示交互逻辑与学术框架</p>
+    </div>
+</footer>
+
+<script>
+    // 滚动交互
+    document.getElementById('scrollDemoBtn').addEventListener('click', () => {
+        document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('scrollTheoryBtn').addEventListener('click', () => {
+        document.getElementById('theory').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 模拟简单分型逻辑 (根据选项倾向展示)
+    document.getElementById('mockSubmitBtn').addEventListener('click', () => {
+        // 获取三个问题的选项值 (简化模拟)
+        const q1 = document.querySelector('input[name="q1"]:checked');
+        const q2 = document.querySelector('input[name="q2"]:checked');
+        const q3 = document.querySelector('input[name="q3"]:checked');
+        
+        let anxietyLevel = 0;
+        if (q1) {
+            const val = q1.value;
+            if (val === '有时') anxietyLevel += 1;
+            if (val === '经常') anxietyLevel += 2;
+            if (val === '总是') anxietyLevel += 3;
+        }
+        if (q2) {
+            const val = q2.value;
+            if (val === '有时') anxietyLevel += 1;
+            if (val === '经常') anxietyLevel += 2;
+            if (val === '总是') anxietyLevel += 3;
+        }
+        if (q3) {
+            const val = q3.value;
+            if (val === '有时') anxietyLevel += 1;
+            if (val === '经常') anxietyLevel += 2;
+            if (val === '总是') anxietyLevel += 3;
+        }
+        
+        let typeText = '';
+        if (anxietyLevel >= 4) {
+            typeText = 'Ⅱ型（焦虑型）· 高焦虑倾向，建议进行焦虑标记与渐进暴露干预。';
+        } else if (anxietyLevel >= 2) {
+            typeText = 'Ⅱ型倾向（轻中度焦虑），可结合自我激励训练。';
+        } else {
+            typeText = '非典型焦虑倾向（可能为Ⅰ型或Ⅲ型），建议进一步结合语言学能与内在言语测评。';
+        }
+        
+        const resultDiv = document.getElementById('mockResult');
+        const spanElem = document.getElementById('mockTypeResult');
+        spanElem.innerHTML = typeText;
+        resultDiv.style.display = 'block';
+    });
+</script>
+</body>
+</html>
